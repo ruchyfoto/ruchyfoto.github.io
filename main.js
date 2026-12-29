@@ -124,6 +124,39 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---------- gallery filters ---------- */
+  var filterBar = document.getElementById('filters');
+  var filterBtns = filterBar ? Array.prototype.slice.call(filterBar.querySelectorAll('.filter')) : [];
+  if (filterBar) {
+    var counts = { all: 0 };
+    var shotList = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+    shotList.forEach(function (f) {
+      counts.all++;
+      var c = f.dataset.cat;
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    filterBtns.forEach(function (b) {
+      var n = counts[b.dataset.filter];
+      var sp = b.querySelector('span');
+      if (sp && n) sp.textContent = n;
+    });
+    filterBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.dataset.filter;
+        shotList.forEach(function (f) {
+          var on = key === 'all' || f.dataset.cat === key;
+          f.classList.toggle('hide', !on);
+          if (on) f.classList.add('in');
+        });
+        filterBtns.forEach(function (o) {
+          var active = o === b;
+          o.classList.toggle('on', active);
+          o.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
   /* ---------- lightbox ---------- */
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
@@ -131,17 +164,23 @@
   var figures = Array.prototype.slice.call(document.querySelectorAll('.shot'));
   var current = 0;
 
+  function visible() {
+    return figures.filter(function (f) { return !f.classList.contains('hide'); });
+  }
   function show(i) {
-    if (!figures.length) return;
-    current = (i + figures.length) % figures.length;
-    var fig = figures[current];
+    var arr = visible();
+    if (!arr.length) return;
+    current = (i + arr.length) % arr.length;
+    var fig = arr[current];
     var img = fig.querySelector('img');
     var full = img.dataset.full || img.currentSrc || img.src;
     lbImg.src = full;
     lbImg.alt = img.alt || '';
-    lbCap.textContent = ('0' + (current + 1)).slice(-2) + ' / ' + ('0' + figures.length).slice(-2);
+    lbCap.textContent = ('0' + (current + 1)).slice(-2) + ' / ' + ('0' + arr.length).slice(-2);
   }
-  function open(i) {
+  function open(fig) {
+    var i = visible().indexOf(fig);
+    if (i < 0) i = 0;
     show(i);
     document.body.classList.add('lb-open');
     lb.hidden = false;
@@ -155,8 +194,8 @@
     setTimeout(function () { lb.hidden = true; lbImg.src = ''; }, 320);
   }
 
-  figures.forEach(function (fig, i) {
-    fig.querySelector('.frame').addEventListener('click', function () { open(i); });
+  figures.forEach(function (fig) {
+    fig.querySelector('.frame').addEventListener('click', function () { open(fig); });
     fig.querySelector('.frame').style.cursor = 'zoom-in';
   });
   document.getElementById('lbClose').addEventListener('click', close);
