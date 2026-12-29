@@ -115,6 +115,8 @@ p{margin:0}
   margin-bottom:6vh;
 }
 .cam-body,.cam-lens{transform-box:fill-box}
+.cam-back{opacity:0}
+.lcd-glass{opacity:calc((var(--p,0) - .50) * .62)}
 .emerge{
   position:absolute;left:50%;top:50%;width:min(86vw,620px);aspect-ratio:1400/788;
   transform:translate3d(-50%,-50%,-900px) scale(.14);
