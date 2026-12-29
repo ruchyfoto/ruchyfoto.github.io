@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://ruchyfoto.github.io/og.jpg">
 <meta property="og:url" content="https://ruchyfoto.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="Anton-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Jost-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -23,15 +24,7 @@
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="Ruchy Foto, inici">
-    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-        <path d="M20 6.6 30.2 12.6 27.4 24.4 13.2 24.4 9.8 12.6Z"/>
-        <path d="M20 13.4 25.6 16.6 24 22.9 16 22.9 14.4 16.6Z"/>
-        <path d="M20 6.6V13.4M30.2 12.6 25.6 16.6M27.4 24.4 24 22.9M13.2 24.4 16 22.9M9.8 12.6 14.4 16.6"/>
-      </g>
-    </svg>
-    <span>Ruchy Foto</span>
+    <img class="brand-logo" src="logo-badge-sm.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="160px" width="1100" height="610" alt="Ruchy Foto">
   </a>
   <nav class="nav" aria-label="Navegació">
     <a href="#galeria">Galeria</a>
@@ -45,8 +38,7 @@
   <section class="hero" id="top">
     <p class="kicker">Barcelona</p>
     <h1 class="wordmark">
-      <span class="w1">Ruchy</span>
-      <span class="w2">Foto</span>
+      <img class="wordmark-logo" src="logo-badge-lg.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="(max-width:760px) 74vw, 420px" width="1100" height="610" alt="Ruchy Foto">
     </h1>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="tagline">Fotografia d'esdeveniments i d'esport</p>
@@ -67,43 +59,68 @@
             <stop offset="45%" stop-color="#1b1b22"/>
             <stop offset="100%" stop-color="#0a0a0d"/>
           </radialGradient>
-          <filter id="softBlur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
           <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1b1b21"/>
-            <stop offset="100%" stop-color="#101014"/>
+            <stop offset="0%" stop-color="#1d1d24"/>
+            <stop offset="100%" stop-color="#0f0f13"/>
           </linearGradient>
+          <linearGradient id="gripGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#16161b"/>
+            <stop offset="55%" stop-color="#1e1e25"/>
+            <stop offset="100%" stop-color="#0d0d11"/>
+          </linearGradient>
+          <filter id="softBlur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
         </defs>
-        <ellipse class="cam-shadow" cx="240" cy="324" rx="150" ry="10" fill="#000" opacity=".38" filter="url(#softBlur)"/>
+        <ellipse class="cam-shadow" cx="240" cy="308" rx="158" ry="10" fill="#000" opacity=".4" filter="url(#softBlur)"/>
+
+        <!-- top plate: EVF hump, hotshoe, dials -->
         <g class="cam-body" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
-          <rect x="40" y="112" width="400" height="176" rx="26" fill="url(#bodyGrad)"/>
-          <path d="M164 112V90c0-9 7-16 16-16h120c9 0 16 7 16 16v22" fill="url(#bodyGrad)"/>
-          <rect x="198" y="76" width="84" height="12" rx="3" opacity=".85"/>
-          <circle cx="356" cy="96" r="11" opacity=".9"/>
-          <circle cx="356" cy="96" r="4" fill="currentColor" stroke="none" opacity=".45"/>
-          <circle cx="104" cy="96" r="18" opacity=".9"/>
-          <g stroke-width="1.1" opacity=".55">
-            <path d="M104 78v5M104 109v5M86 96h5M117 96h5M91 83l3.5 3.5M113.5 105.5l3.5 3.5M91 109l3.5-3.5M113.5 86.5l3.5-3.5"/>
+          <path d="M142 118V102c0-11 9-20 20-20h66c11 0 20 9 20 20v16" fill="url(#bodyGrad)"/>
+          <rect x="172" y="72" width="58" height="10" rx="2.5" fill="url(#bodyGrad)" opacity=".9"/>
+          <path d="M182 82v10M220 82v10" opacity=".45" stroke-width="1.2"/>
+          <circle cx="330" cy="100" r="19" fill="url(#bodyGrad)"/>
+          <circle cx="330" cy="100" r="13" opacity=".45" stroke-width="1.1"/>
+          <g stroke-width="1.1" opacity=".5">
+            <path d="M330 78v4M330 118v4M308 100h4M348 100h4M314.5 84.5l2.8 2.8M342.7 112.7l2.8 2.8M314.5 115.5l2.8-2.8M342.7 87.3l2.8-2.8"/>
           </g>
-          <path d="M40 140h400" opacity=".22"/>
-          <path d="M40 262h400" opacity=".22"/>
-          <rect x="352" y="160" width="40" height="26" rx="3" opacity=".8"/>
-          <path d="M58 150v96M66 150v96M74 150v96M82 150v96" opacity=".25" stroke-width="1.2"/>
-          <rect x="30" y="150" width="12" height="30" rx="5" opacity=".8"/>
-          <rect x="438" y="150" width="12" height="30" rx="5" opacity=".8"/>
+          <circle cx="110" cy="106" r="15" fill="url(#bodyGrad)" opacity=".95"/>
+          <circle cx="110" cy="106" r="9" opacity=".35" stroke-width="1.1"/>
         </g>
-        <g class="cam-lens" transform="translate(240 206)">
-          <circle r="86" fill="#0c0c10" stroke="currentColor" stroke-width="1.6"/>
-          <circle r="76" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
-          <circle r="62" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+
+        <!-- body + grip -->
+        <g class="cam-body" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M76 118h254c22 0 36 6 54 18 20 14 28 34 28 60v42c0 26-16 44-42 44H76c-14 0-24-10-24-24V142c0-14 10-24 24-24Z" fill="url(#bodyGrad)"/>
+          <path d="M376 132c20 10 34 26 36 52v56c-2 22-16 34-34 36" fill="url(#gripGrad)" opacity=".9"/>
+          <path d="M52 152h330" opacity=".16"/>
+          <path d="M52 250h330" opacity=".1"/>
+          <g stroke-width="1.2" opacity=".16">
+            <path d="M382 160v86M394 162v82M406 166v74"/>
+          </g>
+          <ellipse cx="392" cy="110" rx="17" ry="7" fill="url(#bodyGrad)" opacity=".95"/>
+          <path d="M377 114h30" opacity=".35" stroke-width="1.1"/>
+          <rect x="40" y="176" width="13" height="26" rx="5" opacity=".7"/>
+          <rect x="418" y="176" width="13" height="26" rx="5" opacity=".7"/>
+          <text x="78" y="266" font-family="Helvetica,Arial,sans-serif" font-size="9" letter-spacing="3.4" fill="currentColor" stroke="none" opacity=".38">SONY</text>
+          <text x="392" y="266" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing=".2" text-anchor="middle" fill="currentColor" stroke="none" opacity=".42">&#945;6500</text>
+          <circle cx="84" cy="170" r="3.2" opacity=".3"/>
+          <rect x="292" y="196" width="34" height="22" rx="3" opacity=".16"/>
+        </g>
+
+        <!-- lens -->
+        <g class="cam-lens" transform="translate(206 202)">
+          <circle r="92" fill="#0b0b0f" stroke="currentColor" stroke-width="1.6"/>
+          <circle r="84" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+          <circle r="78" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".28" stroke-dasharray="2 6"/>
+          <circle r="66" fill="none" stroke="currentColor" stroke-width="1" opacity=".32"/>
           <g class="iris">
-            <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" opacity=".92">
-              <path d="M0-46 39.8-23 39.8 23 0 46-39.8 23-39.8-23Z"/>
-              <path d="M0-31 26.8-15.5 26.8 15.5 0 31-26.8 15.5-26.8-15.5Z"/>
+            <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" opacity=".9">
+              <path d="M0-44 38.1-22 38.1 22 0 44-38.1 22-38.1-22Z"/>
+              <path d="M0-30 26-15 26 15 0 30-26 15-26-15Z"/>
             </g>
           </g>
-          <circle class="glass" r="56" fill="url(#glassGrad)"/>
-          <circle r="56" fill="none" stroke="currentColor" stroke-width=".9" opacity=".5"/>
-          <circle r="7" fill="currentColor" opacity=".2"/>
+          <circle class="glass" r="55" fill="url(#glassGrad)"/>
+          <circle r="55" fill="none" stroke="currentColor" stroke-width=".9" opacity=".45"/>
+          <path d="M-34-34a48 48 0 0 1 30-13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>
+          <circle r="6.5" fill="currentColor" opacity=".18"/>
         </g>
       </svg>
       <div class="lines" aria-hidden="true">
@@ -253,16 +270,357 @@
              alt="Dos operaris de pista al costat del motor groc d&#x27;un avió">
       </div>
     </figure>
+    <figure class="shot full reveal">
+      <div class="frame">
+        <img src="13-silhouette-lg.webp"
+             srcset="13-silhouette-sm.webp 795w, 13-silhouette-lg.webp 1590w"
+             sizes="100vw"
+             width="1590" height="1800"
+             data-full="13-silhouette-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1590/1800;background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBQCdASoSABQAPu1mqk8ppaOiKA1RMB2JaACsLwFrdAJ9BqCU1hjI1a9q77/g/3EXwYAA/oeP8291QauJWSwrdg/EprQZJKqgKl3IUHgZA+H66M1PU3ep4snlS2cw//TD5xQIoYxtEQRvhxDRMbYoKLL8zGpi/q1fo+s4zY+Hn58GdO0QBZAI/Yl3IxaVZkeLuwz1K8jC1HypEwknI0NFii00XD4i8AA=);background-size:cover;background-position:center"
+             alt="Silueta d'una dona assenyalant el sol sobre el mar, en posta de sol">
+      </div>
+    </figure>
+    <figure class="shot left reveal">
+      <div class="frame">
+        <img src="14-vespa-lg.webp"
+             srcset="14-vespa-sm.webp 900w, 14-vespa-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1800" height="1273"
+             data-full="14-vespa-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1273;background-image:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZQDKACHgUxRXru2PHVo0LgAA/vMft5Ti/zbkirGfZjyRG8vywvFMHuSyEKtm8V1Jf+jHDgRaDrX9g/GzVr9RTrMK7EVIOJ2il2QA);background-size:cover;background-position:center"
+             alt="Dos homes amb els braços enlaire damunt d'una Vespa blanca en un carrer">
+      </div>
+    </figure>
+    <figure class="shot right reveal">
+      <div class="frame">
+        <img src="15-monument-lg.webp"
+             srcset="15-monument-sm.webp 640w, 15-monument-lg.webp 1280w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1280" height="1800"
+             data-full="15-monument-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1280/1800;background-image:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASoOABQAPu1iqU2ppaQiMAgBMB2JYwCuHCFx1bEs6ZEbvMTAfIAAzipb76T9OGxpgdtLqB12Ov/d64+zHqEXmxzTl7mQwDllYyNPKAf8np1tTjfTNit8k+R9vWeW2cTPowgFwAAA);background-size:cover;background-position:center"
+             alt="Monument als màrtirs amb banderes vermelles onejant, cel blau">
+      </div>
+    </figure>
+    <figure class="shot center reveal">
+      <div class="frame">
+        <img src="16-avi-lg.webp"
+             srcset="16-avi-sm.webp 900w, 16-avi-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 82vw"
+             width="1800" height="1173"
+             data-full="16-avi-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1173;background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOmUABsX/W2vFNreGl7XIYAAP7pSThXoUPl/AlVEi/RtPacVGHOMMlzp3itQzIC8gstGzCMOqpgsWVxb73/uo5LnPbnwsoulG8IKsxP83VXrdvVtCdwI2QMwl6VMSKYolp2HAA=);background-size:cover;background-position:center"
+             alt="Home gran amb camisa blanca i cigarreta assegut als graons, amb gent al darrere">
+      </div>
+    </figure>
+    <figure class="shot small-left reveal">
+      <div class="frame">
+        <img src="17-porsche-lg.webp"
+             srcset="17-porsche-sm.webp 900w, 17-porsche-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="1800" height="885"
+             data-full="17-porsche-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/885;background-image:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoUAAoAPu1kqU2ppaQiMAgBMB2JZwDE2CHbsJ6q/pptFZgAAP7vZG4Zjuy/aX7+/qPFI88YQk0uzniMTXf6pYNsQkqr5Zd82AA=);background-size:cover;background-position:center"
+             alt="Cotxe de curses número 917 en blanc i negre, amb fons desenfocat">
+      </div>
+    </figure>
+    <figure class="shot small-right reveal">
+      <div class="frame">
+        <img src="18-llums-lg.webp"
+             srcset="18-llums-sm.webp 900w, 18-llums-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="1800" height="827"
+             data-full="18-llums-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/827;background-image:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoUAAkAPu1iqU2ppaQiMAgBMB2JYwC7ACKUjICP6B/yLYAA/u7nTrjWlCcs4geNdnhJqoa5kTG1pCxTxTv4gAAA);background-size:cover;background-position:center"
+             alt="Estels de llum vermells d'un cotxe de curses en una corba nocturna">
+      </div>
+    </figure>
+    <figure class="shot mid-right reveal">
+      <div class="frame">
+        <img src="19-nocturn-lg.webp"
+             srcset="19-nocturn-sm.webp 900w, 19-nocturn-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1167"
+             data-full="19-nocturn-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1167;background-image:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JZ2R5ADc1kkAG+mAA/vDZUGQmWQXeS/ktMedkRhtGPyCCv6AkJafR30F1gAAA);background-size:cover;background-position:center"
+             alt="Cotxe de curses fosc amb el número 907 il·luminat de nit">
+      </div>
+    </figure>
+    <figure class="shot mid-left reveal">
+      <div class="frame">
+        <img src="20-cami-lg.webp"
+             srcset="20-cami-sm.webp 900w, 20-cami-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1398"
+             data-full="20-cami-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1398;background-image:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUABAAPu1iqU2ppaOiMAgBMB2JYwAu/8B5w3zTZr0NMoXpftHAAP7r7RozEHesJpjeFdkK6invBWySEeNPdtuz/N5ja5PUfi/tAor8f9ydZ9bl3dI4PAw8cR1iUab6CsQxOG7yH5uDwUwnFMo/CLfkQgHybQUcJ0qeAAAA);background-size:cover;background-position:center"
+             alt="Home en contrallum caminant per una carretera entre arbres">
+      </div>
+    </figure>
+    <figure class="shot full reveal">
+      <div class="frame">
+        <img src="21-futsal-equip-lg.webp"
+             srcset="21-futsal-equip-sm.webp 900w, 21-futsal-equip-lg.webp 1800w"
+             sizes="100vw"
+             width="1800" height="1013"
+             data-full="21-futsal-equip-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBWHf9gYGgNV//yH20H5vAD+o2BIADpo7rD7CNfrYhw8QqZH0Hoy+Bdj24vI0dmm+Emyp9oriNs+cAneMKo/tD9Gw9uAOoQDTfgKkUswk/uEpSXUovYVj4r7Ch4ui6sjO5ae8VoGnQpsXUBqhETUoZeSu0bS0JHXDswAAAA=);background-size:cover;background-position:center"
+             alt="Tres jugadors de futbol sala d'esquena amb samarreta rosa">
+      </div>
+    </figure>
+    <figure class="shot right reveal">
+      <div class="frame">
+        <img src="22-basquet-lg.webp"
+             srcset="22-basquet-sm.webp 900w, 22-basquet-lg.webp 1600w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1600" height="900"
+             data-full="22-basquet-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1600/900;background-image:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JZgCdLwAB05uMTFHe/Hv13kAA9kOocigV4japIJiXzwW3kdHCl1ldOurhv+hzomD747uaoUd4GTn8OE0vsVWXXJEF14qdHJdnV3mP/gmnv/wcUQAAAA==);background-size:cover;background-position:center"
+             alt="Equip de bàsquet femení abraçat celebrant una victòria a la pista">
+      </div>
+    </figure>
+    <figure class="shot left reveal">
+      <div class="frame">
+        <img src="23-futsal-accio-lg.webp"
+             srcset="23-futsal-accio-sm.webp 900w, 23-futsal-accio-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1800" height="1013"
+             data-full="23-futsal-accio-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBOmUABp7VT0v0G89MAAAP7ckhvInHh730vfktxhEXsTCJ140YuKlzvI7eZOxMFCZ/aNz4T6LizKxzbQmnd4AAA=);background-size:cover;background-position:center"
+             alt="Jugador de futbol sala en acció en una pista coberta">
+      </div>
+    </figure>
+    <figure class="shot center reveal">
+      <div class="frame">
+        <img src="24-futsal-xut-lg.webp"
+             srcset="24-futsal-xut-sm.webp 900w, 24-futsal-xut-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 82vw"
+             width="1800" height="1013"
+             data-full="24-futsal-xut-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoUAAsAPu1krU6ppaSiMAgBMB2JYwC7ABt/yFwEGjAAAPXYtCRtSMaxRfbYjvze79tAzyCg5Nd0AxSO2wAdHYbhcNo6/yqRcAA=);background-size:cover;background-position:center"
+             alt="Jugador de rosa colpejant la pilota en un partit de futbol sala">
+      </div>
+    </figure>
+    <figure class="shot small-right reveal">
+      <div class="frame">
+        <img src="25-abracada-lg.webp"
+             srcset="25-abracada-sm.webp 900w, 25-abracada-lg.webp 1600w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="1600" height="900"
+             data-full="25-abracada-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1600/900;background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JQBYhiYhG1b8j9lbsU9kAAP54RA+PqYXGxhuY7055XRJ7XouQ2CJi3MUL38hU8y/I8klxx5FtJfx+WjZCoODBGgLaMUluU1pjZA5mEAAAAA==);background-size:cover;background-position:center"
+             alt="Dos jugadors de futbol sala abraçats celebrant un gol">
+      </div>
+    </figure>
+    <figure class="shot small-left reveal">
+      <div class="frame">
+        <img src="26-retrat-carrer-lg.webp"
+             srcset="26-retrat-carrer-sm.webp 694w, 26-retrat-carrer-lg.webp 898w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="898" height="1164"
+             data-full="26-retrat-carrer-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:898/1164;background-image:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoOABQAPu1iqU2ppaOiMAgBMB2JQBfnA3FmUw92iNgwh/ULAAD+wGM8PGdPGGEe1iWT62Xn5kagX8ztH2yLEzI4IJ+HKRfWzGj5sscBg2xIIvpxHB88QF0hegAAAA==);background-size:cover;background-position:center"
+             alt="Retrat d'un home gran amb barba llarga assegut contra una paret de maó">
+      </div>
+    </figure>
+    <figure class="shot mid-right reveal">
+      <div class="frame">
+        <img src="27-veu-lg.webp"
+             srcset="27-veu-sm.webp 900w, 27-veu-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1013"
+             data-full="27-veu-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JYgCw7CH9mH0CbJgrUHRNHswAAP70KzNvVL8QTqUK2E6e2CADvmmf1t6HFI5A1nzxhZCjQPFwppnCRZsnLYl8BTm9X7y4qJB3VPnXEJlQ61ygAAA=);background-size:cover;background-position:center"
+             alt="Home cantant amb micròfon i harmònica en un concert">
+      </div>
+    </figure>
+    <figure class="shot mid-left reveal">
+      <div class="frame">
+        <img src="28-quadriga-lg.webp"
+             srcset="28-quadriga-sm.webp 900w, 28-quadriga-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1013"
+             data-full="28-quadriga-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoABqVmLc76yqMAAAPcDKNh3oGxnUbXqr86cmVPxBkDyO4df4DsTDpZwmuSRpVn5N1d5CLnepcG8RBAxteMPCsAtQ48JALaozGCXcOiLkNuXDkfoMeA0EZC0HKT0Rd+WeGeBvgAekAAAAA==);background-size:cover;background-position:center"
+             alt="Els cavalls daurats d'una quadriga sobre un monument, amb cel blau">
+      </div>
+    </figure>
+    <figure class="shot mid-left reveal">
+      <div class="frame">
+        <img src="29-skate-lg.webp"
+             srcset="29-skate-sm.webp 506w, 29-skate-lg.webp 1013w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1013" height="1800"
+             data-full="29-skate-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1013/1800;background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoLABQAPu1iqU2ppaOiMAgBMB2JZgC7ABrbwuliyVAUlNwwAP6ey1jdgSC8e+qZjWzY/SFbVPXLM5rH5BzIwKq4bmUb7DKBxMzVakbZAX1e5VYJnvpzLzIauO2kQg50q+PiAszK+PJSzgHBbgCsJCAAAAA=);background-size:cover;background-position:center"
+             alt="Skater en l'aire fent un truc davant d'una paret verda">
+      </div>
+    </figure>
+    <figure class="shot left reveal">
+      <div class="frame">
+        <img src="30-port-lg.webp"
+             srcset="30-port-sm.webp 900w, 30-port-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1800" height="1013"
+             data-full="30-port-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JbACdAB4bgBYI7WD25IoAAP7jvQg2vdkBld3mnFZEDW16WlD3xVWqxxnJT4gR65sOQuzrjxmTLpcjfD6t55myEOIbD6AEUSIVcyDFNKJkr1rxa4kdAAAA);background-size:cover;background-position:center"
+             alt="Port de pescadors amb barques sota un cel de posta de sol">
+      </div>
+    </figure>
+    <figure class="shot right reveal">
+      <div class="frame">
+        <img src="31-penya-lg.webp"
+             srcset="31-penya-sm.webp 900w, 31-penya-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1800" height="1013"
+             data-full="31-penya-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoUAAsAPu1iqk2ppaQiMAgBMB2JbACdMoADTrujJ+8/jT66gAD+8WIL+Rz6EHYDc2b1P0IW+YBg8ihLzYUy9SikeKbDIhjqtgIr8Ahn2X0RoexxMLyQfGHqHNNIFqLNm7fAAA==);background-size:cover;background-position:center"
+             alt="Penya rocosa sobre aigua turquesa">
+      </div>
+    </figure>
+    <figure class="shot center reveal">
+      <div class="frame">
+        <img src="32-hidroavio-lg.webp"
+             srcset="32-hidroavio-sm.webp 900w, 32-hidroavio-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 82vw"
+             width="1800" height="1125"
+             data-full="32-hidroavio-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1125;background-image:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JbACdMoMYOE7b/4EBsihffayU/AqZNAD80mxlCdUJJGh4wQiYZym6ijRxzLNeruesamNWGia2Rv1I3bnp7SSzCtk5uVcUIiwdSfEYnO+ZxQdCvXjAsJGPxYSAAAAA);background-size:cover;background-position:center"
+             alt="Hidroavió groc volant sobre una barca">
+      </div>
+    </figure>
+    <figure class="shot small-left reveal">
+      <div class="frame">
+        <img src="33-bar-lg.webp"
+             srcset="33-bar-sm.webp 900w, 33-bar-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="1800" height="1013"
+             data-full="33-bar-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JaQAAYf6yVkvjK2n0dgAA/un64eDsPR66dLxJWt+sworSlASGjXYlKxNwxgt6S+8Zr7QAAAA=);background-size:cover;background-position:center"
+             alt="Interior d'un bar en blanc i negre amb la cambrera al taulell">
+      </div>
+    </figure>
+    <figure class="shot small-right reveal">
+      <div class="frame">
+        <img src="34-caca-vapor-lg.webp"
+             srcset="34-caca-vapor-sm.webp 900w, 34-caca-vapor-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 40vw"
+             width="1800" height="1125"
+             data-full="34-caca-vapor-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1125;background-image:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZgCdAB4+JrqflVU/HgDNEwdfS5pL1i4GpKm+/I6Ga92HL16r/PzrWfChPMJlwSpML1AA);background-size:cover;background-position:center"
+             alt="Avió de caça amb un con de vapor sobre el cel blau">
+      </div>
+    </figure>
+    <figure class="shot mid-right reveal">
+      <div class="frame">
+        <img src="35-caca-lg.webp"
+             srcset="35-caca-sm.webp 900w, 35-caca-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1125"
+             data-full="35-caca-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1125;background-image:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoUAA0APu1iqk4ppaQiMAgBMB2JbACdMoRwL8AAloYVIjMndIAA3ZrwOYs0RBsxuvliGBslTvajD+3cxCubfFi5KIEK9A73c/roL9wqNiZAhQAA);background-size:cover;background-position:center"
+             alt="Avió de caça girant sobre un cel blau clar">
+      </div>
+    </figure>
+    <figure class="shot mid-left reveal">
+      <div class="frame">
+        <img src="36-helicopters-lg.webp"
+             srcset="36-helicopters-sm.webp 900w, 36-helicopters-lg.webp 1800w"
+             sizes="(max-width:760px) 88vw, 48vw"
+             width="1800" height="1125"
+             data-full="36-helicopters-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1125;background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoR3Ir+ApqcQCR+LxUQA4b5LGCouPM43imO8bfHYG8gF3XRoKt9BdpwfnBxtbS5m2oJMsk3SxoZDU1y5kNcEDCcq02mpG7syyQAAAA==);background-size:cover;background-position:center"
+             alt="Quatre helicòpters en formació amb fum de colors">
+      </div>
+    </figure>
+    <figure class="shot full reveal">
+      <div class="frame">
+        <img src="37-acrobatic-lg.webp"
+             srcset="37-acrobatic-sm.webp 900w, 37-acrobatic-lg.webp 1800w"
+             sizes="100vw"
+             width="1800" height="1125"
+             data-full="37-acrobatic-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1125;background-image:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZgCdMoRwACoaCLf6FLyyCrAA/fs8d+wT7r/QTB0YhLj+O/gHDGWuOemym8E7Y0leOPvOmwhu32i7RrK0db76rsAAAA==);background-size:cover;background-position:center"
+             alt="Avió acrobàtic amb fum blanc en un espectacle aeri">
+      </div>
+    </figure>
+    <figure class="shot right reveal">
+      <div class="frame">
+        <img src="38-poble-lg.webp"
+             srcset="38-poble-sm.webp 900w, 38-poble-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1800" height="1013"
+             data-full="38-poble-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1013;background-image:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JaACdMoGv/gO7cd+fcBx4pYF8tgAA/q7fGK/2r58r9f5Afhw1tEjUr0gGyZqnHPSU7CpPr7GfY+IW8gGi+cAV69NkAUTJZ133sVxKaBy0eNY8SIgAAA==);background-size:cover;background-position:center"
+             alt="Poble de costa sobre una penya davant d'un mar turquesa">
+      </div>
+    </figure>
+    <figure class="shot left reveal">
+      <div class="frame">
+        <img src="39-camins-lg.webp"
+             srcset="39-camins-sm.webp 596w, 39-camins-lg.webp 1193w"
+             sizes="(max-width:760px) 100vw, 66vw"
+             width="1193" height="1800"
+             data-full="39-camins-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1193/1800;background-image:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoNABQAPu1iqk2ppaQiMAgBMB2JQBYdhDrqh44H96BgNAD+8cbz9c41cG6oF1GdGChQTWTorBlPdnpHaPneMvG0rbVc8N1FNpnMYH76kVK0zZj6mj4mLVAA);background-size:cover;background-position:center"
+             alt="Dues persones passejant per un camí amb llum de posta de sol">
+      </div>
+    </figure>
+    <figure class="shot center reveal">
+      <div class="frame">
+        <img src="40-retrovisor-lg.webp"
+             srcset="40-retrovisor-sm.webp 900w, 40-retrovisor-lg.webp 1800w"
+             sizes="(max-width:760px) 100vw, 82vw"
+             width="1800" height="1193"
+             data-full="40-retrovisor-lg.webp"
+             loading="lazy" decoding="async"
+             style="aspect-ratio:1800/1193;background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoUAA0APu1iqk2ppaQiMAgBMB2JQBdgBD0lz1SBjzjsJEmegAD+7VCOPszeux2+YSmcv7BEU9e1d+Pc+WK8z8YfVvJANqLrQDMMcb94l4Us7hOzVnd9MNbvzTAW3x8iIcETfQs3f6OcuzcI23SsLmVDCh1pDZIPylPqEUm9fCQAAA==);background-size:cover;background-position:center"
+             alt="Retrovisor d'un cotxe amb el sol reflectit al vidre">
+      </div>
+    </figure>
   </div>
   </section>
 
   <section class="about" id="quisoc">
     <div class="about-inner">
       <figure class="portrait reveal" id="portraitSlot">
-        <div class="portrait-frame" aria-hidden="true">
-          <svg viewBox="0 0 40 40" class="mark"><use href="#ap"/></svg>
+        <div class="portrait-frame has-photo">
+          <img src="portrait-lg.webp"
+               srcset="portrait-sm.webp 600w, portrait-lg.webp 1200w"
+               sizes="(max-width:760px) 78vw, 420px"
+               width="1200" height="1500"
+               loading="lazy" decoding="async"
+               alt="Retrat de Roger Garcia somrient, assegut sobre una roca">
         </div>
-        <figcaption>Retrat</figcaption>
+        <figcaption>Roger Garcia</figcaption>
       </figure>
       <div class="about-text">
         <p class="kicker">Qui sóc</p>
@@ -270,6 +628,7 @@
         <p>Sóc en Roger, fotògraf a Barcelona. Firmo com a Ruchy Foto i em moc entre l'esport, els esdeveniments i el carrer: partits, festes, gent que passa. El que busco és el moment que no es repeteix, quan la llum i el gest coincideixen.</p>
         <p>Treballo amb una Sony Alpha 6500 i edito cada imatge a mà, una per una. També faig videografia, amb peces curtes pensades per a xarxes.</p>
         <p>Aquesta pàgina és la meva selecció. Si t'agrada el que veus, escriu-me.</p>
+        <img class="about-sign" src="logo-badge-sm.webp" width="1100" height="610" alt="Ruchy Foto" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -316,6 +675,7 @@
 
 <footer class="footer">
   <div class="footer-inner">
+    <img class="footer-logo" src="logo-badge-sm.webp" width="1100" height="610" alt="Ruchy Foto" loading="lazy" decoding="async">
     <span>© 2026 Ruchy Foto</span>
     <span>Roger Garcia · Barcelona</span>
     <a href="#top">Tornar a dalt ↑</a>
