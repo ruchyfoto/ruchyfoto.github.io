@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="Anton-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Jost-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <style>
 /* Logo sizing kept inline so it holds even if styles.css is cached/stale */
 img{max-width:100%}
@@ -133,6 +133,13 @@ img{max-width:100%}
           <circle r="6.5" fill="currentColor" opacity=".18"/>
         </g>
       </svg>
+
+      <div class="emerge" id="emerge" aria-hidden="true">
+        <img src="01-louvre-sm.webp"
+             srcset="01-louvre-sm.webp 900w, 01-louvre-lg.webp 1400w"
+             sizes="(max-width:760px) 86vw, 620px"
+             width="1400" height="788" alt="" decoding="async">
+      </div>
       <div class="lines" aria-hidden="true">
         <p class="line" data-a="0.02" data-b="0.30">Tot comença aquí.</p>
         <p class="line" data-a="0.36" data-b="0.64">Amb el que veig abans que passi.</p>
@@ -702,6 +709,6 @@ img{max-width:100%}
   </figure>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
