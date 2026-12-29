@@ -13,6 +13,7 @@
   var lensSection = document.getElementById('mirada');
   var stage = lensSection ? lensSection.querySelector('.stage') : null;
   var cam = document.getElementById('cam');
+  var emerge = document.getElementById('emerge');
   var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
 
   function updateCamera() {
@@ -22,15 +23,34 @@
     var p = clamp(-rect.top / (total || 1), 0, 1);
     stage.style.setProperty('--p', p.toFixed(4));
     if (cam && !reduce) {
-      var ry = -32 + p * 46;
-      var rx = 8 - p * 12;
-      var sc = 0.88 + p * 0.3;
-      var ty = -2 + p * 3;
+      /* the camera does a full turn early on, then faces us and pushes forward */
+      var sp = clamp(p / 0.45, 0, 1);
+      var spin = sp * sp * (3 - 2 * sp);
+      var ry = -18 + spin * 360;
+      var rx = 10 - p * 22;
+      var rz = -3 + p * 6 + 8 * Math.sin(Math.PI * sp);
+      var sc = 0.86 + p * 1.4;
+      var ty = -2 + p * 6;
       cam.style.transform =
-        'translate3d(0,' + ty + 'vh,0) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) +
-        'deg) scale(' + sc.toFixed(3) + ')';
+        'translate3d(0,' + ty.toFixed(2) + 'vh,0) rotateZ(' + rz.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) +
+        'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
       var fadeIn = Math.min(1, 0.5 + p * 3.2);
-      cam.style.opacity = fadeIn.toFixed(3);
+      var fadeOut = 1 - clamp((p - 0.68) / 0.32, 0, 1);
+      cam.style.opacity = (fadeIn * fadeOut).toFixed(3);
+    }
+    if (emerge && !reduce) {
+      /* the first photo comes out of the camera, from its screen towards the viewer */
+      var ep = clamp((p - 0.42) / 0.58, 0, 1);
+      var e = ep * ep * (3 - 2 * ep);
+      var ez = -900 + e * 900;
+      var es = 0.14 + e * 0.86;
+      var ex = -18 * (1 - e);
+      var ey = 12 * (1 - e);
+      var ery = (1 - e) * 14;
+      emerge.style.transform =
+        'translate3d(calc(-50% + ' + ex.toFixed(1) + 'px),calc(-50% + ' + ey.toFixed(1) + 'px),' +
+        ez.toFixed(1) + 'px) rotateY(' + ery.toFixed(2) + 'deg) scale(' + es.toFixed(3) + ')';
+      emerge.style.opacity = (ep <= 0 ? 0 : Math.min(1, ep * 3)).toFixed(3);
     }
     lines.forEach(function (el) {
       var a = parseFloat(el.dataset.a), b = parseFloat(el.dataset.b);
