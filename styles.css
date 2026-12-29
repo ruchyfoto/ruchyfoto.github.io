@@ -307,5 +307,7 @@ body.lb-open > *:not(#lightbox){visibility:hidden}
   font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);
   transition:background .4s var(--ease),border-color .4s var(--ease),gap .4s var(--ease);
 }
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(30px,5vh,46px)}
+.contact-actions .contact-cta{margin-top:0}
 .contact-cta span{font-size:13px;letter-spacing:0;opacity:.8}
 .contact-cta:hover{background:rgba(234,232,227,.09);border-color:rgba(234,232,227,.55);gap:18px}
