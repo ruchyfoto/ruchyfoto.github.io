@@ -14,6 +14,8 @@
   var stage = lensSection ? lensSection.querySelector('.stage') : null;
   var cam = document.getElementById('cam');
   var emerge = document.getElementById('emerge');
+  var camFront = cam ? cam.querySelector('.cam-front') : null;
+  var camBack = cam ? cam.querySelector('.cam-back') : null;
   var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
 
   function updateCamera() {
@@ -22,34 +24,42 @@
     var total = rect.height - window.innerHeight;
     var p = clamp(-rect.top / (total || 1), 0, 1);
     stage.style.setProperty('--p', p.toFixed(4));
+    var sc = 0.86 + p * 1.4;
+    var ty = -2 + p * 6;
     if (cam && !reduce) {
-      /* the camera does a full turn early on, then faces us and pushes forward */
-      var sp = clamp(p / 0.45, 0, 1);
+      /* a slow, visible turn that comes to rest with the rear LCD facing us */
+      var sp = clamp((p - 0.04) / 0.58, 0, 1);
       var spin = sp * sp * (3 - 2 * sp);
-      var ry = -18 + spin * 360;
+      var ry = -18 + spin * 198;
       var rx = 10 - p * 22;
-      var rz = -3 + p * 6 + 8 * Math.sin(Math.PI * sp);
-      var sc = 0.86 + p * 1.4;
-      var ty = -2 + p * 6;
+      var rz = -3 + p * 6 + 5 * Math.sin(Math.PI * sp);
       cam.style.transform =
         'translate3d(0,' + ty.toFixed(2) + 'vh,0) rotateZ(' + rz.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) +
         'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      if (camFront && camBack) {
+        var facing = Math.cos(ry * Math.PI / 180);
+        camFront.style.opacity = facing >= 0 ? '1' : '0';
+        camBack.style.opacity = facing >= 0 ? '0' : '1';
+      }
       var fadeIn = Math.min(1, 0.5 + p * 3.2);
-      var fadeOut = 1 - clamp((p - 0.68) / 0.32, 0, 1);
+      var fadeOut = 1 - clamp((p - 0.78) / 0.22, 0, 1);
       cam.style.opacity = (fadeIn * fadeOut).toFixed(3);
     }
     if (emerge && !reduce) {
-      /* the first photo comes out of the camera, from its screen towards the viewer */
-      var ep = clamp((p - 0.42) / 0.58, 0, 1);
+      /* the first photo comes out of the rear LCD towards the viewer */
+      var ep = clamp((p - 0.60) / 0.40, 0, 1);
       var e = ep * ep * (3 - 2 * ep);
       var ez = -900 + e * 900;
-      var es = 0.14 + e * 0.86;
-      var ex = -18 * (1 - e);
-      var ey = 12 * (1 - e);
-      var ery = (1 - e) * 14;
+      var es = 0.18 + e * 0.82;
+      var camW = Math.min(window.innerWidth * 0.84, 560);
+      var camH = camW * 360 / 480;
+      var startX = (0.3875 - 0.5) * camW * sc;
+      var startY = (-0.03 + ty / 100) * window.innerHeight + (0.5444 - 0.5) * camH * sc;
+      var offX = startX * (1 - e);
+      var offY = startY * (1 - e);
       emerge.style.transform =
-        'translate3d(calc(-50% + ' + ex.toFixed(1) + 'px),calc(-50% + ' + ey.toFixed(1) + 'px),' +
-        ez.toFixed(1) + 'px) rotateY(' + ery.toFixed(2) + 'deg) scale(' + es.toFixed(3) + ')';
+        'translate3d(calc(-50% + ' + offX.toFixed(1) + 'px),calc(-50% + ' + offY.toFixed(1) + 'px),' +
+        ez.toFixed(1) + 'px) rotateY(' + ((1 - e) * 10).toFixed(2) + 'deg) scale(' + es.toFixed(3) + ')';
       emerge.style.opacity = (ep <= 0 ? 0 : Math.min(1, ep * 3)).toFixed(3);
     }
     lines.forEach(function (el) {
