@@ -16,7 +16,17 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="Anton-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Jost-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+/* Logo sizing kept inline so it holds even if styles.css is cached/stale */
+img{max-width:100%}
+.brand-logo{display:block;width:80px;height:42px;max-width:80px;object-fit:contain}
+.wordmark-logo{display:block;width:clamp(200px,30vw,420px);height:auto;max-width:78vw;max-height:260px;aspect-ratio:1100/580;object-fit:contain}
+.about-sign{display:block;width:88px;height:46px;max-width:88px;object-fit:contain}
+.footer-logo{display:block;width:72px;height:38px;max-width:72px;object-fit:contain}
+@media (max-width:760px){.brand-logo{width:64px;height:34px;max-width:64px}}
+</style>
+
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -24,7 +34,7 @@
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="Ruchy Foto, inici">
-    <img class="brand-logo" src="logo-badge-sm.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="160px" width="1100" height="610" alt="Ruchy Foto">
+    <img class="brand-logo" src="logo-badge-sm.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="160px" width="1100" height="580" alt="Ruchy Foto">
   </a>
   <nav class="nav" aria-label="Navegació">
     <a href="#galeria">Galeria</a>
@@ -38,7 +48,7 @@
   <section class="hero" id="top">
     <p class="kicker">Barcelona</p>
     <h1 class="wordmark">
-      <img class="wordmark-logo" src="logo-badge-lg.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="(max-width:760px) 74vw, 420px" width="1100" height="610" alt="Ruchy Foto">
+      <img class="wordmark-logo" src="logo-badge-lg.webp" srcset="logo-badge-sm.webp 420w, logo-badge-lg.webp 1100w" sizes="(max-width:760px) 74vw, 420px" width="1100" height="580" alt="Ruchy Foto">
     </h1>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="tagline">Fotografia d'esdeveniments i d'esport</p>
@@ -628,7 +638,7 @@
         <p>Sóc en Roger, fotògraf a Barcelona. Firmo com a Ruchy Foto i em moc entre l'esport, els esdeveniments i el carrer: partits, festes, gent que passa. El que busco és el moment que no es repeteix, quan la llum i el gest coincideixen.</p>
         <p>Treballo amb una Sony Alpha 6500 i edito cada imatge a mà, una per una. També faig videografia, amb peces curtes pensades per a xarxes.</p>
         <p>Aquesta pàgina és la meva selecció. Si t'agrada el que veus, escriu-me.</p>
-        <img class="about-sign" src="logo-badge-sm.webp" width="1100" height="610" alt="Ruchy Foto" loading="lazy" decoding="async">
+        <img class="about-sign" src="logo-badge-sm.webp" width="1100" height="580" alt="Ruchy Foto" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -675,7 +685,7 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <img class="footer-logo" src="logo-badge-sm.webp" width="1100" height="610" alt="Ruchy Foto" loading="lazy" decoding="async">
+    <img class="footer-logo" src="logo-badge-sm.webp" width="1100" height="580" alt="Ruchy Foto" loading="lazy" decoding="async">
     <span>© 2026 Ruchy Foto</span>
     <span>Roger Garcia · Barcelona</span>
     <a href="#top">Tornar a dalt ↑</a>
