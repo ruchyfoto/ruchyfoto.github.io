@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gràcies · Ruchy Foto</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0b;color:#f4f4f5;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  main{max-width:560px;width:100%}
+  .kicker{font-size:.78em;letter-spacing:.18em;text-transform:uppercase;opacity:.5;margin:0 0 10px}
+  h1{font-size:clamp(1.7em,4vw,2.3em);line-height:1.15;margin:0 0 14px;font-weight:700}
+  p{opacity:.78;margin:0 0 16px}
+  .caixa{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;background:rgba(255,255,255,.03);margin:22px 0}
+  .boto{display:inline-block;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;
+        background:#fff;color:#0a0a0a;text-decoration:none;cursor:pointer}
+  .boto[aria-disabled="true"]{opacity:.5;pointer-events:none}
+  .petit{font-size:.86em;opacity:.6}
+  .err{color:#ff9d9d}
+  a.tornar{color:#f4f4f5;opacity:.7;font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Ruchy Foto</p>
+  <h1 id="titol">Gràcies per la compra</h1>
+  <p id="text">Estic comprovant el pagament i preparant el teu enllaç de descàrrega. Trigarà uns segons.</p>
+  <div class="caixa">
+    <p id="estat" class="petit">Comprovant el pagament…</p>
+    <p><a id="descarrega" class="boto" href="#" aria-disabled="true">Descarrega les teves fotos</a></p>
+    <p class="petit">L'enllaç és personal i caduca al cap de 7 dies. Si el perds, escriu-me i te'n faig un altre.</p>
+  </div>
+  <p class="petit"><a class="tornar" href="/">← Torna al web</a> · Dubtes: <a class="tornar" href="mailto:ruchyfoto@gmail.com">ruchyfoto@gmail.com</a></p>
+</main>
+<script>
+(function () {
+  var SERVIDOR = "https://servidor.tailf5b9ef.ts.net";
+  var estat = document.getElementById("estat");
+  var boto = document.getElementById("descarrega");
+  var titol = document.getElementById("titol");
+  var text = document.getElementById("text");
+  var sid = new URLSearchParams(location.search).get("session_id");
+  function peta(msg) {
+    estat.textContent = msg;
+    estat.className = "petit err";
+  }
+  if (!sid) { peta("No he trobat cap compra en aquest enllaç. Si has pagat, escriu-me i ho miro."); return; }
+  var intents = 0;
+  function prova() {
+    intents++;
+    fetch(SERVIDOR + "/compra/" + encodeURIComponent(sid) + "/entrega", { cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { return { codi: r.status, j: j }; }); })
+      .then(function (o) {
+        if (o.codi === 200 && o.j && o.j.url) {
+          titol.textContent = "Ja el tens";
+          text.textContent = "El pagament està fet. Aquí sota hi ha el teu enllaç personal de descàrrega.";
+          estat.textContent = "Pagament confirmat.";
+          estat.className = "petit";
+          boto.href = o.j.url;
+          boto.setAttribute("aria-disabled", "false");
+          boto.textContent = "Obre la descàrrega";
+          return;
+        }
+        if (o.codi === 409 && intents < 8) { setTimeout(prova, 3000); return; }
+        if (o.codi === 404 && intents < 4) { setTimeout(prova, 3000); return; }
+        peta((o.j && o.j.error) || "No he pogut comprovar el pagament. Escriu-me a ruchyfoto@gmail.com i ho arreglo.");
+      })
+      .catch(function () {
+        if (intents < 6) { setTimeout(prova, 3000); return; }
+        peta("El servidor de casa no respon ara mateix. Escriu-me a ruchyfoto@gmail.com i te les faig arribar.");
+      });
+  }
+  prova();
+})();
+</script>
+</body>
+</html>

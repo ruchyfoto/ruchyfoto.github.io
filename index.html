@@ -786,10 +786,16 @@ img{max-width:100%}
     <div class="section-head">
       <p class="kicker">Còpies</p>
       <h2>Botiga</h2>
-      <p class="lede">Tria la foto i emporta-te'n l'original en alta qualitat. Pagament segur i enllaç de descàrrega immediat.</p>
+      <p class="lede">Tria la foto que t'agrada o emporta-te'n el lot sencer. Pagament segur i enllaç de descàrrega immediat.</p>
     </div>
+    <div id="lotsWrap" hidden>
+      <h3 class="sub-t">Lots sencers</h3>
+      <div class="botiga-grid" id="lotsGrid"></div>
+    </div>
+    <h3 class="sub-t" id="pecesT" hidden>Fotografies</h3>
     <div class="botiga-grid" id="botigaGrid"></div>
     <style>
+      .sub-t{font-size:.82em;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin:26px 0 12px;font-weight:600}
       .botiga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
       .peca{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
       .peca .pv{position:relative;line-height:0}
@@ -805,50 +811,103 @@ img{max-width:100%}
       .peca .preu{font-weight:700}
       .peca .comprar{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;
         background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);cursor:not-allowed}
+      .peca .comprar.actiu{background:#fff;color:#0a0a0a;cursor:pointer}
+      .lot .col{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111}
+      .lot .col img{height:104px}
+      .lot{border-color:rgba(255,255,255,.16)}
     </style>
     <script>
       (function () {
         var SERVIDOR = "https://servidor.tailf5b9ef.ts.net";
         var sec = document.getElementById("botiga");
         var grid = document.getElementById("botigaGrid");
+        var lotsGrid = document.getElementById("lotsGrid");
+        var lotsWrap = document.getElementById("lotsWrap");
+        var pecesT = document.getElementById("pecesT");
+        var PAGAMENT = false;
         function preu(cents, moneda) {
           try { return new Intl.NumberFormat("ca-ES", { style: "currency", currency: moneda || "EUR" }).format(cents / 100); }
           catch (e) { return (cents / 100).toFixed(2) + " " + (moneda || "EUR"); }
         }
+        function compra(url, btn) {
+          var abans = btn.textContent;
+          btn.disabled = true; btn.textContent = "Obrint\u2026";
+          fetch(url, { method: "POST" })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (o) {
+              if (o.ok && o.j && o.j.url) { location.href = o.j.url; return; }
+              btn.disabled = false; btn.textContent = "Torna-ho a provar";
+              setTimeout(function () { btn.textContent = abans; }, 2600);
+            })
+            .catch(function () { btn.disabled = false; btn.textContent = abans; });
+        }
+        function boto(etiqueta, url) {
+          var b = document.createElement("button");
+          b.className = "comprar"; b.type = "button";
+          if (PAGAMENT) {
+            b.textContent = etiqueta; b.classList.add("actiu");
+            b.onclick = function () { compra(url, b); };
+          } else {
+            b.textContent = "Aviat"; b.disabled = true;
+            b.title = "El pagament s'activa quan el compte de Stripe estigui connectat";
+          }
+          return b;
+        }
+        function marca() {
+          var m = document.createElement("div"); m.className = "marca";
+          var sp = document.createElement("span"); sp.textContent = "\u00a9 Ruchy Foto \u00b7 vista pr\u00e8via";
+          m.appendChild(sp); return m;
+        }
         fetch(SERVIDOR + "/botiga/public", { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (j) {
+            PAGAMENT = !!(j && j.pagament);
+            var lots = (j && j.lots) || [];
             var ps = (j && j.peces) || [];
-            if (!ps.length) return;
+            lots.forEach(function (l) {
+              var card = document.createElement("article");
+              card.className = "peca lot";
+              var pv = document.createElement("div"); pv.className = "pv";
+              var col = document.createElement("div"); col.className = "col";
+              (l.mostra || []).slice(0, 4).forEach(function (u) {
+                var im = document.createElement("img"); im.loading = "lazy"; im.alt = l.titol || "Lot"; im.src = u;
+                col.appendChild(im);
+              });
+              pv.appendChild(col); pv.appendChild(marca());
+              var info = document.createElement("div"); info.className = "info";
+              var t = document.createElement("div"); t.className = "t"; t.textContent = l.titol || "Lot";
+              var n = document.createElement("div"); n.className = "n";
+              n.textContent = l.compt + " fotos" + (l.nota ? " \u00b7 " + l.nota : "");
+              var peu = document.createElement("div"); peu.className = "peu";
+              var pr = document.createElement("span"); pr.className = "preu"; pr.textContent = preu(l.preu, l.moneda);
+              peu.appendChild(pr);
+              peu.appendChild(boto("Compra el lot", SERVIDOR + "/compra/lot/" + encodeURIComponent(l.id) + "/paga"));
+              info.appendChild(t); info.appendChild(n); info.appendChild(peu);
+              card.appendChild(pv); card.appendChild(info);
+              lotsGrid.appendChild(card);
+            });
+            if (lots.length) { lotsWrap.hidden = false; }
             ps.forEach(function (p) {
               var card = document.createElement("article");
               card.className = "peca";
-              var pv = document.createElement("div");
-              pv.className = "pv";
+              var pv = document.createElement("div"); pv.className = "pv";
               var img = document.createElement("img");
               img.loading = "lazy"; img.alt = p.titol || "Foto"; img.src = p.vista;
-              var marca = document.createElement("div");
-              marca.className = "marca";
-              var ms = document.createElement("span");
-              ms.textContent = "© Ruchy Foto · vista prèvia";
-              marca.appendChild(ms);
-              pv.appendChild(img); pv.appendChild(marca);
-              var info = document.createElement("div");
-              info.className = "info";
+              pv.appendChild(img); pv.appendChild(marca());
+              var info = document.createElement("div"); info.className = "info";
               var t = document.createElement("div"); t.className = "t"; t.textContent = p.titol || "";
               info.appendChild(t);
-              if (p.nota) { var n = document.createElement("div"); n.className = "n"; n.textContent = p.nota; info.appendChild(n); }
+              if (p.nota) { var n2 = document.createElement("div"); n2.className = "n"; n2.textContent = p.nota; info.appendChild(n2); }
               var peu = document.createElement("div"); peu.className = "peu";
               var pr = document.createElement("span"); pr.className = "preu"; pr.textContent = preu(p.preu, p.moneda);
-              var b = document.createElement("button");
-              b.className = "comprar"; b.type = "button"; b.disabled = true; b.textContent = "Aviat";
-              b.title = "El pagament s'activa quan el compte de Stripe estigui connectat";
-              peu.appendChild(pr); peu.appendChild(b);
+              peu.appendChild(pr);
+              peu.appendChild(boto("Comprar", SERVIDOR + "/compra/" + encodeURIComponent(p.sku) + "/paga"));
               info.appendChild(peu);
               card.appendChild(pv); card.appendChild(info);
               grid.appendChild(card);
             });
-            sec.hidden = false;
+            if (ps.length) { pecesT.hidden = false; }
+            if (lots.length || ps.length) { sec.hidden = false; }
           })
           .catch(function () {});
       })();
