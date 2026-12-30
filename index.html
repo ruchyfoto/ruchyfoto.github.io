@@ -40,6 +40,7 @@ img{max-width:100%}
     <a href="#galeria">Galeria</a>
     <a href="#quisoc">Qui sóc</a>
     <a href="#serveis">Serveis</a>
+    <a href="#galeries">Galeries</a>
     <a class="nav-cta" href="#contacte">Contacte</a>
   </nav>
 </header>
@@ -724,6 +725,60 @@ img{max-width:100%}
         <p>Tens una idea o un projecte? Explica-m'ho i mirem com fer-ho.</p>
       </article>
     </div>
+  </section>
+
+  <section class="galeries" id="galeries" hidden>
+    <div class="section-head">
+      <p class="kicker">Clients</p>
+      <h2>Galeries privades</h2>
+      <p class="lede">El material dels encàrrecs, en privat. Entra amb la contrasenya que t'he donat.</p>
+    </div>
+    <div class="galeries-grid" id="galeriesGrid"></div>
+    <style>
+      .galeries-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+      .galeria-card{display:block;text-decoration:none;color:inherit;border-radius:14px;overflow:hidden;
+        background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:transform .2s ease}
+      .galeria-card:hover{transform:translateY(-2px)}
+      .galeria-card img{width:100%;height:170px;object-fit:cover;display:block;background:#111}
+      .galeria-card .gc-body{padding:12px 14px 14px}
+      .galeria-card .gc-name{font-weight:600}
+      .galeria-card .gc-meta{opacity:.65;font-size:.85em;margin-top:2px}
+    </style>
+    <script>
+      (function () {
+        var SERVIDOR = "https://servidor.tailf5b9ef.ts.net";
+        var sec = document.getElementById("galeries");
+        var grid = document.getElementById("galeriesGrid");
+        fetch(SERVIDOR + "/galeries/public", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var gs = (j && j.galeries) || [];
+            if (!gs.length) return;
+            gs.forEach(function (g) {
+              var a = document.createElement("a");
+              a.className = "galeria-card";
+              a.href = SERVIDOR + "/g/" + encodeURIComponent(g.slug);
+              var img = document.createElement("img");
+              img.loading = "lazy";
+              img.alt = g.name;
+              if (g.cover) img.src = g.cover;
+              var body = document.createElement("div");
+              body.className = "gc-body";
+              var nm = document.createElement("div");
+              nm.className = "gc-name";
+              nm.textContent = g.name;
+              var mt = document.createElement("div");
+              mt.className = "gc-meta";
+              mt.textContent = g.count + (g.count === 1 ? " foto" : " fotos") + " · amb contrasenya";
+              body.appendChild(nm); body.appendChild(mt);
+              a.appendChild(img); a.appendChild(body);
+              grid.appendChild(a);
+            });
+            sec.hidden = false;
+          })
+          .catch(function () { /* si el servidor de casa no respon, la secció no surt */ });
+      })();
+    </script>
   </section>
 
   <section class="contact" id="contacte">
