@@ -282,7 +282,17 @@ body.lb-open > *:not(#lightbox){visibility:hidden}
   .cards{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .nav a:not(.nav-cta){display:none}
+  /* A la barra del mòbil: barra sempre visible i Botiga/Galeries/Serveis al davant */
+  .topbar{flex-wrap:wrap;row-gap:8px;opacity:1!important;transform:none!important;pointer-events:auto!important}
+  .nav{order:3;width:100%;justify-content:flex-start;gap:14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 1px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{display:inline-flex!important;font-size:10px;letter-spacing:.14em;white-space:nowrap}
+  .nav a[href="#botiga"]{order:1}
+  .nav a[href="#galeries"]{order:2}
+  .nav a[href="#serveis"]{order:3}
+  .nav a[href="#galeria"]{order:4}
+  .nav a[href="#quisoc"]{order:5}
+  .nav a.nav-cta{order:6;padding:6px 12px}
   .gallery-grid{padding:0;row-gap:3px;column-gap:0}
   .shot.small-left,.shot.small-right,.shot.mid-left,.shot.mid-right{width:100%}
   .frame{border-radius:0}
